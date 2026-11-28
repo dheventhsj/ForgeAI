@@ -1,0 +1,49 @@
+[
+  {
+    "state": "ingesting",
+    "at": "2026-11-28T14:43:53.859180+00:00"
+  },
+  {
+    "state": "intake",
+    "at": "2026-11-28T14:43:53.889559+00:00",
+    "documents": 10,
+    "chunks": 12,
+    "duration_seconds": 0.012345
+  },
+  {
+    "state": "groundability",
+    "at": "2026-11-28T14:43:53.897888+00:00"
+  },
+  {
+    "state": "generation",
+    "at": "2026-11-28T14:43:53.928121+00:00",
+    "capabilities": 4,
+    "duration_seconds": 0.020881
+  },
+  {
+    "state": "evaluation_generation",
+    "at": "2026-11-28T14:43:53.942533+00:00"
+  },
+  {
+    "state": "evaluation",
+    "at": "2026-11-28T14:43:53.954198+00:00",
+    "cases": 30,
+    "duration_seconds": 0.001757
+  },
+  {
+    "state": "optimization",
+    "at": "2026-11-28T14:43:53.986373+00:00",
+    "iteration": 1,
+    "baseline_score": 1.0
+  },
+  {
+    "state": "reporting",
+    "at": "2026-11-28T14:43:54.007176+00:00"
+  },
+  {
+    "state": "complete",
+    "at": "2026-11-28T14:43:54.017191+00:00",
+    "score": 1.0,
+    "case_count": 30
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "source": "buying_standard.md",
+    "locator": "section: Marine Procurement Buying Standard",
+    "sha256": "d61316a02f376810de5a957e2b15c99038cc8fc1e35a1bab9d1efacc9bfde765"
+  },
+  {
+    "source": "catalog.csv",
+    "locator": "row 2",
+    "sha256": "c4f686680e0f29498cd9b4cb55e53e5d0bdbee4960295280087719818934dff2"
+  },
+  {
+    "source": "catalog.csv",
+    "locator": "row 3",
+    "sha256": "1b71e4bd6b38e9973fdfda98ca73d9f9735ebf08a7507218cb9a96d78d423610"
+  },
+  {
+    "source": "catalog.csv",
+    "locator": "row 4",
+    "sha256": "807d436ef0e6f60223283374496ad50247eee9c2f8d5bd5e29c5cfb9fc01a1c2"
+  },
+  {
+    "source": "catalog.csv",
+    "locator": "row 5",
+    "sha256": "09e4edd4e4c7922e2f16677fcb24ac266ad47f9fa286a6995b0230016610a2b4"
+  },
+  {
+    "source": "catalog.csv",
+    "locator": "row 6",
+    "sha256": "ca845a840834af14cb810b415260c7a5745efa55251abc03c4e361a105630e04"
+  },
+  {
+    "source": "catalog.csv",
+    "locator": "row 7",
+    "sha256": "32f1bda39f129f57dcce86cf353ea546359557c149fb73e155a5f726b6f0f548"
+  },
+  {
+    "source": "catalog.csv",
+    "locator": "row 8",
+    "sha256": "6a4254dba44ef8aa9daf6b3e9b68f29ccd71aad294b4c9944210997434e60ca2"
+  },
+  {
+    "source": "catalog.csv",
+    "locator": "row 9",
+    "sha256": "be1c2b2c3991a49f38c6f53dd4ecbad6fd1f86004e10c93bbe512baeef0b4c42"
+  },
+  {
+    "source": "supplier_terms.md",
+    "locator": "section: Fictional Supplier Terms",
+    "sha256": "fa111f193e9156ef1ee3fb72d0e0da2fc7e1b577364ab558879ba228f0b24745"
+  }
+]

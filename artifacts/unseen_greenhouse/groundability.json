@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "requested_capability": "greenhouse operators questions",
+      "status": "partial",
+      "supporting_evidence": [
+        "irrigation.md#section: Greenhouse Irrigation Notes:c-85433899cd"
+      ],
+      "missing_evidence": [
+        "No sufficiently direct supporting passage was found."
+      ],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "State this limitation and refuse unsupported factual claims."
+    },
+    {
+      "requested_capability": "irrigation schedules",
+      "status": "partial",
+      "supporting_evidence": [
+        "irrigation.md#section: Greenhouse Irrigation Notes:c-85433899cd"
+      ],
+      "missing_evidence": [
+        "No sufficiently direct supporting passage was found."
+      ],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "State this limitation and refuse unsupported factual claims."
+    },
+    {
+      "requested_capability": "nutrient handling",
+      "status": "partial",
+      "supporting_evidence": [
+        "nutrient_safety.md#section: Nutrient Handling and Equipment Checks:c-3a959f800a"
+      ],
+      "missing_evidence": [
+        "No sufficiently direct supporting passage was found."
+      ],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "State this limitation and refuse unsupported factual claims."
+    },
+    {
+      "requested_capability": "equipment inspections operations notes",
+      "status": "partial",
+      "supporting_evidence": [
+        "nutrient_safety.md#section: Nutrient Handling and Equipment Checks:c-3a959f800a"
+      ],
+      "missing_evidence": [
+        "No sufficiently direct supporting passage was found."
+      ],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "State this limitation and refuse unsupported factual claims."
+    }
+  ],
+  "contradictions": [],
+  "corpus_warnings": []
+}

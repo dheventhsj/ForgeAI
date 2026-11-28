@@ -1,0 +1,12 @@
+[
+  {
+    "source": "irrigation.md",
+    "locator": "section: Greenhouse Irrigation Notes",
+    "sha256": "be7d1bece72e71537a34cbc60f11ef9a980c62b4d45c4d2836bd77a75fa1ed98"
+  },
+  {
+    "source": "nutrient_safety.md",
+    "locator": "section: Nutrient Handling and Equipment Checks",
+    "sha256": "8d7673034f85fdc673dd4867c3137a64623195e35b9539e6d09215b6f0619f3b"
+  }
+]

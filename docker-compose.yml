@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FORGEAI_DOCUMENT_ROOT: /data
+      FORGEAI_ARTIFACT_ROOT: /artifacts
+      FORGEAI_DB_PATH: /artifacts/forgeai.sqlite3
+    volumes:
+      - ./documents:/data:ro
+      - ./artifacts:/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  ui:
+    build: .
+    command: ["streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      FORGEAI_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+

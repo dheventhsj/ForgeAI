@@ -1,0 +1,11 @@
+[
+  {
+    "iteration": 0,
+    "case_count": 20,
+    "passed": 20,
+    "failed": 0,
+    "score": 1.0,
+    "failure_categories": {},
+    "scoring_method": "deterministic token coverage and source citation checks; no LLM judge was used"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "source": "shore_leave.md",
+    "locator": "section: Shore Workforce Leave Policy",
+    "sha256": "572d2650c3a8c5ed4774bb8c15a469b48117c043e7ace0721d6263011b3e0e4e"
+  },
+  {
+    "source": "shore_safety.md",
+    "locator": "section: Shore Operations Safety Guidance",
+    "sha256": "9fd94a9f790f1eb8425d717612f2f6820deff335e9423f569d5e6327ab6b0890"
+  },
+  {
+    "source": "shore_travel.md",
+    "locator": "section: Shore Staff Travel and Expense Standard",
+    "sha256": "65dadfd9d3def43d1487f42a762249674c1444972d919d0eb312c62a0421cce8"
+  }
+]

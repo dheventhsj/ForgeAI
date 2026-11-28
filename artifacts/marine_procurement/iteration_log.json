@@ -1,0 +1,10 @@
+[
+  {
+    "iteration": 1,
+    "classification": {},
+    "patch": null,
+    "decision": "stopped: no validated targeted patch available",
+    "score_before": 1.0,
+    "score_after": 1.0
+  }
+]

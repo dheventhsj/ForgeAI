@@ -1,0 +1,63 @@
+{
+  "items": [
+    {
+      "requested_capability": "shore staff questions",
+      "status": "partial",
+      "supporting_evidence": [
+        "shore_safety.md#section: Shore Operations Safety Guidance:c-90167ff045",
+        "shore_safety.md#section: Shore Operations Safety Guidance:c-99d5401c93"
+      ],
+      "missing_evidence": [
+        "No sufficiently direct supporting passage was found."
+      ],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "State this limitation and refuse unsupported factual claims."
+    },
+    {
+      "requested_capability": "workforce leave",
+      "status": "partial",
+      "supporting_evidence": [
+        "shore_leave.md#section: Shore Workforce Leave Policy:c-90c1f1d41b",
+        "shore_leave.md#section: Shore Workforce Leave Policy:c-2f7c7637b7"
+      ],
+      "missing_evidence": [
+        "No sufficiently direct supporting passage was found."
+      ],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "State this limitation and refuse unsupported factual claims."
+    },
+    {
+      "requested_capability": "travel expenses",
+      "status": "supported",
+      "supporting_evidence": [
+        "shore_travel.md#section: Shore Staff Travel and Expense Standard:c-542b6290ba",
+        "shore_travel.md#section: Shore Staff Travel and Expense Standard:c-facdbf4940"
+      ],
+      "missing_evidence": [],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "Answer with citations and preserve source wording."
+    },
+    {
+      "requested_capability": "site safety approved handbook",
+      "status": "supported",
+      "supporting_evidence": [
+        "shore_safety.md#section: Shore Operations Safety Guidance:c-99d5401c93",
+        "shore_safety.md#section: Shore Operations Safety Guidance:c-90167ff045",
+        "shore_leave.md#section: Shore Workforce Leave Policy:c-2f7c7637b7"
+      ],
+      "missing_evidence": [],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "Answer with citations and preserve source wording."
+    }
+  ],
+  "contradictions": [],
+  "corpus_warnings": []
+}

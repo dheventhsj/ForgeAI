@@ -1,0 +1,81 @@
+import json
+import zipfile
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import ValidationError
+
+from forgeai.api import app
+from forgeai.orchestrator import TRANSITIONS, run_factory
+from forgeai.persistence import RunStore
+from forgeai.runtime import AgentRuntime
+from forgeai.schemas import PipelineRequest
+
+
+def make_corpus(path: Path):
+    path.mkdir(parents=True)
+    (path / "guide.md").write_text("Visitors must remain with their assigned host inside a controlled work area. Questions about site access go to the duty supervisor. The supervisor records access exceptions in the site log.", encoding="utf-8")
+
+
+def test_pipeline_writes_valid_artifacts_and_persists_states(tmp_path: Path):
+    docs = tmp_path / "docs"
+    make_corpus(docs)
+    out = tmp_path / "runs"
+    result = run_factory(PipelineRequest(brief="Build a visitor access assistant for site staff", documents_path=str(docs), max_iterations=3, run_id="unseen"), out, tmp_path / "runs.sqlite3")
+    output = Path(result["output_dir"])
+    cases = json.loads((output / "evaluation_set.json").read_text(encoding="utf-8"))
+    assert len(cases) >= 20
+    assert (output / "quality_report.json").exists()
+    iteration_log = json.loads((output / "iteration_log.json").read_text(encoding="utf-8"))
+    assert len(iteration_log) <= 3
+    assert (output / "agent_bundle.zip").is_file()
+    events = RunStore(tmp_path / "runs.sqlite3").events("unseen")
+    assert events[-1]["state"] == "complete"
+
+
+def test_transition_graph_caps_optimizer_at_three():
+    assert "optimization" in TRANSITIONS["evaluation"]
+    request = PipelineRequest(brief="Build a source grounded assistant", documents_path="x", max_iterations=3)
+    assert request.max_iterations == 3
+    with pytest.raises(ValidationError):
+        PipelineRequest(brief="Build a source grounded assistant", documents_path="x", max_iterations=4)
+
+
+def test_api_health_and_rejects_outside_document_root(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("FORGEAI_DOCUMENT_ROOT", str(tmp_path))
+    client = TestClient(app)
+    assert client.get("/health").status_code == 200
+    response = client.post("/runs", json={"brief": "Build an assistant for visitors", "documents_path": str(Path("C:/")), "max_iterations": 0})
+    assert response.status_code in (400, 422)
+
+
+def test_api_build_export_and_chat_round_trip(tmp_path: Path, monkeypatch):
+    docs = tmp_path / "source_docs"
+    make_corpus(docs)
+    out = tmp_path / "artifacts"
+    monkeypatch.setenv("FORGEAI_DOCUMENT_ROOT", str(tmp_path))
+    monkeypatch.setenv("FORGEAI_ARTIFACT_ROOT", str(out))
+    monkeypatch.setenv("FORGEAI_DB_PATH", str(tmp_path / "api.sqlite3"))
+    client = TestClient(app)
+    response = client.post("/runs", json={"brief": "Build a visitor access assistant for site staff", "documents_path": str(docs), "max_iterations": 0})
+    assert response.status_code == 200
+    result = response.json()
+    run_dir = Path(result["output_dir"])
+    assert (run_dir / "agent_bundle.zip").exists()
+    bundle = client.get(f"/runs/{result['run_id']}/bundle")
+    assert bundle.status_code == 200 and bundle.content[:2] == b"PK"
+    loaded = AgentRuntime.from_bundle(run_dir / "agent_bundle.zip")
+    assert loaded.ask("Who must visitors stay with?").citations
+    chat = client.post("/chat", json={"agent_path": str(run_dir / "agent_definition.json"), "documents_path": str(run_dir / "knowledge"), "question": "Who must visitors stay with?"})
+    assert chat.status_code == 200
+    assert chat.json()["citations"]
+
+
+def test_bundle_loader_rejects_zip_slip(tmp_path: Path):
+    bundle_path = tmp_path / "unsafe.zip"
+    with zipfile.ZipFile(bundle_path, "w") as archive:
+        archive.writestr("../outside.txt", "unsafe")
+    with pytest.raises(ValueError, match="unsafe path"):
+        AgentRuntime.from_bundle(bundle_path)
+

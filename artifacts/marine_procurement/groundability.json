@@ -1,0 +1,93 @@
+{
+  "items": [
+    {
+      "requested_capability": "marine procurement staff",
+      "status": "supported",
+      "supporting_evidence": [
+        "buying_standard.md#section: Marine Procurement Buying Standard:c-1b33650fbd",
+        "buying_standard.md#section: Marine Procurement Buying Standard:c-4da2ccf216",
+        "supplier_terms.md#section: Fictional Supplier Terms:c-4520e56cda"
+      ],
+      "missing_evidence": [],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "Answer with citations and preserve source wording."
+    },
+    {
+      "requested_capability": "look up spare parts",
+      "status": "supported",
+      "supporting_evidence": [
+        "buying_standard.md#section: Marine Procurement Buying Standard:c-1b33650fbd",
+        "supplier_terms.md#section: Fictional Supplier Terms:c-4520e56cda"
+      ],
+      "missing_evidence": [],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "Answer with citations and preserve source wording."
+    },
+    {
+      "requested_capability": "compare documented supplier terms",
+      "status": "supported",
+      "supporting_evidence": [
+        "supplier_terms.md#section: Fictional Supplier Terms:c-bf02e3e91a",
+        "supplier_terms.md#section: Fictional Supplier Terms:c-4520e56cda",
+        "buying_standard.md#section: Marine Procurement Buying Standard:c-1b33650fbd"
+      ],
+      "missing_evidence": [],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "Answer with citations and preserve source wording."
+    },
+    {
+      "requested_capability": "follow purchase approval rules",
+      "status": "partial",
+      "supporting_evidence": [
+        "buying_standard.md#section: Marine Procurement Buying Standard:c-1b33650fbd",
+        "buying_standard.md#section: Marine Procurement Buying Standard:c-4da2ccf216",
+        "supplier_terms.md#section: Fictional Supplier Terms:c-4520e56cda"
+      ],
+      "missing_evidence": [
+        "No sufficiently direct supporting passage was found."
+      ],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "State this limitation and refuse unsupported factual claims."
+    }
+  ],
+  "contradictions": [
+    "Potential conflict between buying_standard.md#section: Marine Procurement Buying Standard and supplier_terms.md#section: Fictional Supplier Terms: 'Requests above 1,500 United States dollars require approval from the fleet procurement manager.' / 'Orders above 2,000 United States dollars require a written quotation before purchase.'",
+    "Potential conflict between catalog.csv#row 2 and catalog.csv#row 3: 'sku: PMP-100; description: Sea-water pump seal kit; category: Mechanical; unit_price: 185; currency: USD; lead_days: 12; stock: 8' / 'sku: FLT-220; description: Hydraulic filter element; category: Hydraulics; unit_price: 42; currency: USD; lead_days: 5; stock: 36'",
+    "Potential conflict between catalog.csv#row 2 and catalog.csv#row 4: 'sku: PMP-100; description: Sea-water pump seal kit; category: Mechanical; unit_price: 185; currency: USD; lead_days: 12; stock: 8' / 'sku: VAL-310; description: Stainless isolation valve; category: Valves; unit_price: 310; currency: USD; lead_days: 18; stock: 4'",
+    "Potential conflict between catalog.csv#row 2 and catalog.csv#row 5: 'sku: PMP-100; description: Sea-water pump seal kit; category: Mechanical; unit_price: 185; currency: USD; lead_days: 12; stock: 8' / 'sku: BRG-450; description: Shaft bearing assembly; category: Rotating; unit_price: 525; currency: USD; lead_days: 21; stock: 2'",
+    "Potential conflict between catalog.csv#row 2 and catalog.csv#row 6: 'sku: PMP-100; description: Sea-water pump seal kit; category: Mechanical; unit_price: 185; currency: USD; lead_days: 12; stock: 8' / 'sku: GSK-515; description: High temperature gasket set; category: Seals; unit_price: 68; currency: USD; lead_days: 7; stock: 24'",
+    "Potential conflict between catalog.csv#row 2 and catalog.csv#row 7: 'sku: PMP-100; description: Sea-water pump seal kit; category: Mechanical; unit_price: 185; currency: USD; lead_days: 12; stock: 8' / 'sku: SNS-610; description: Bilge level sensor; category: Electrical; unit_price: 94; currency: USD; lead_days: 9; stock: 11'",
+    "Potential conflict between catalog.csv#row 2 and catalog.csv#row 8: 'sku: PMP-100; description: Sea-water pump seal kit; category: Mechanical; unit_price: 185; currency: USD; lead_days: 12; stock: 8' / 'sku: HSE-702; description: Hydraulic hose 2 meter; category: Hydraulics; unit_price: 76; currency: USD; lead_days: 6; stock: 15'",
+    "Potential conflict between catalog.csv#row 2 and catalog.csv#row 9: 'sku: PMP-100; description: Sea-water pump seal kit; category: Mechanical; unit_price: 185; currency: USD; lead_days: 12; stock: 8' / 'sku: MTR-880; description: 24 volt actuator motor; category: Electrical; unit_price: 415; currency: USD; lead_days: 28; stock: 3'",
+    "Potential conflict between catalog.csv#row 3 and catalog.csv#row 4: 'sku: FLT-220; description: Hydraulic filter element; category: Hydraulics; unit_price: 42; currency: USD; lead_days: 5; stock: 36' / 'sku: VAL-310; description: Stainless isolation valve; category: Valves; unit_price: 310; currency: USD; lead_days: 18; stock: 4'",
+    "Potential conflict between catalog.csv#row 3 and catalog.csv#row 5: 'sku: FLT-220; description: Hydraulic filter element; category: Hydraulics; unit_price: 42; currency: USD; lead_days: 5; stock: 36' / 'sku: BRG-450; description: Shaft bearing assembly; category: Rotating; unit_price: 525; currency: USD; lead_days: 21; stock: 2'",
+    "Potential conflict between catalog.csv#row 3 and catalog.csv#row 6: 'sku: FLT-220; description: Hydraulic filter element; category: Hydraulics; unit_price: 42; currency: USD; lead_days: 5; stock: 36' / 'sku: GSK-515; description: High temperature gasket set; category: Seals; unit_price: 68; currency: USD; lead_days: 7; stock: 24'",
+    "Potential conflict between catalog.csv#row 3 and catalog.csv#row 7: 'sku: FLT-220; description: Hydraulic filter element; category: Hydraulics; unit_price: 42; currency: USD; lead_days: 5; stock: 36' / 'sku: SNS-610; description: Bilge level sensor; category: Electrical; unit_price: 94; currency: USD; lead_days: 9; stock: 11'",
+    "Potential conflict between catalog.csv#row 3 and catalog.csv#row 8: 'sku: FLT-220; description: Hydraulic filter element; category: Hydraulics; unit_price: 42; currency: USD; lead_days: 5; stock: 36' / 'sku: HSE-702; description: Hydraulic hose 2 meter; category: Hydraulics; unit_price: 76; currency: USD; lead_days: 6; stock: 15'",
+    "Potential conflict between catalog.csv#row 3 and catalog.csv#row 9: 'sku: FLT-220; description: Hydraulic filter element; category: Hydraulics; unit_price: 42; currency: USD; lead_days: 5; stock: 36' / 'sku: MTR-880; description: 24 volt actuator motor; category: Electrical; unit_price: 415; currency: USD; lead_days: 28; stock: 3'",
+    "Potential conflict between catalog.csv#row 4 and catalog.csv#row 5: 'sku: VAL-310; description: Stainless isolation valve; category: Valves; unit_price: 310; currency: USD; lead_days: 18; stock: 4' / 'sku: BRG-450; description: Shaft bearing assembly; category: Rotating; unit_price: 525; currency: USD; lead_days: 21; stock: 2'",
+    "Potential conflict between catalog.csv#row 4 and catalog.csv#row 6: 'sku: VAL-310; description: Stainless isolation valve; category: Valves; unit_price: 310; currency: USD; lead_days: 18; stock: 4' / 'sku: GSK-515; description: High temperature gasket set; category: Seals; unit_price: 68; currency: USD; lead_days: 7; stock: 24'",
+    "Potential conflict between catalog.csv#row 4 and catalog.csv#row 7: 'sku: VAL-310; description: Stainless isolation valve; category: Valves; unit_price: 310; currency: USD; lead_days: 18; stock: 4' / 'sku: SNS-610; description: Bilge level sensor; category: Electrical; unit_price: 94; currency: USD; lead_days: 9; stock: 11'",
+    "Potential conflict between catalog.csv#row 4 and catalog.csv#row 8: 'sku: VAL-310; description: Stainless isolation valve; category: Valves; unit_price: 310; currency: USD; lead_days: 18; stock: 4' / 'sku: HSE-702; description: Hydraulic hose 2 meter; category: Hydraulics; unit_price: 76; currency: USD; lead_days: 6; stock: 15'",
+    "Potential conflict between catalog.csv#row 4 and catalog.csv#row 9: 'sku: VAL-310; description: Stainless isolation valve; category: Valves; unit_price: 310; currency: USD; lead_days: 18; stock: 4' / 'sku: MTR-880; description: 24 volt actuator motor; category: Electrical; unit_price: 415; currency: USD; lead_days: 28; stock: 3'",
+    "Potential conflict between catalog.csv#row 5 and catalog.csv#row 6: 'sku: BRG-450; description: Shaft bearing assembly; category: Rotating; unit_price: 525; currency: USD; lead_days: 21; stock: 2' / 'sku: GSK-515; description: High temperature gasket set; category: Seals; unit_price: 68; currency: USD; lead_days: 7; stock: 24'",
+    "Potential conflict between catalog.csv#row 5 and catalog.csv#row 7: 'sku: BRG-450; description: Shaft bearing assembly; category: Rotating; unit_price: 525; currency: USD; lead_days: 21; stock: 2' / 'sku: SNS-610; description: Bilge level sensor; category: Electrical; unit_price: 94; currency: USD; lead_days: 9; stock: 11'",
+    "Potential conflict between catalog.csv#row 5 and catalog.csv#row 8: 'sku: BRG-450; description: Shaft bearing assembly; category: Rotating; unit_price: 525; currency: USD; lead_days: 21; stock: 2' / 'sku: HSE-702; description: Hydraulic hose 2 meter; category: Hydraulics; unit_price: 76; currency: USD; lead_days: 6; stock: 15'",
+    "Potential conflict between catalog.csv#row 5 and catalog.csv#row 9: 'sku: BRG-450; description: Shaft bearing assembly; category: Rotating; unit_price: 525; currency: USD; lead_days: 21; stock: 2' / 'sku: MTR-880; description: 24 volt actuator motor; category: Electrical; unit_price: 415; currency: USD; lead_days: 28; stock: 3'",
+    "Potential conflict between catalog.csv#row 6 and catalog.csv#row 7: 'sku: GSK-515; description: High temperature gasket set; category: Seals; unit_price: 68; currency: USD; lead_days: 7; stock: 24' / 'sku: SNS-610; description: Bilge level sensor; category: Electrical; unit_price: 94; currency: USD; lead_days: 9; stock: 11'",
+    "Potential conflict between catalog.csv#row 6 and catalog.csv#row 8: 'sku: GSK-515; description: High temperature gasket set; category: Seals; unit_price: 68; currency: USD; lead_days: 7; stock: 24' / 'sku: HSE-702; description: Hydraulic hose 2 meter; category: Hydraulics; unit_price: 76; currency: USD; lead_days: 6; stock: 15'",
+    "Potential conflict between catalog.csv#row 6 and catalog.csv#row 9: 'sku: GSK-515; description: High temperature gasket set; category: Seals; unit_price: 68; currency: USD; lead_days: 7; stock: 24' / 'sku: MTR-880; description: 24 volt actuator motor; category: Electrical; unit_price: 415; currency: USD; lead_days: 28; stock: 3'",
+    "Potential conflict between catalog.csv#row 7 and catalog.csv#row 8: 'sku: SNS-610; description: Bilge level sensor; category: Electrical; unit_price: 94; currency: USD; lead_days: 9; stock: 11' / 'sku: HSE-702; description: Hydraulic hose 2 meter; category: Hydraulics; unit_price: 76; currency: USD; lead_days: 6; stock: 15'",
+    "Potential conflict between catalog.csv#row 7 and catalog.csv#row 9: 'sku: SNS-610; description: Bilge level sensor; category: Electrical; unit_price: 94; currency: USD; lead_days: 9; stock: 11' / 'sku: MTR-880; description: 24 volt actuator motor; category: Electrical; unit_price: 415; currency: USD; lead_days: 28; stock: 3'",
+    "Potential conflict between catalog.csv#row 8 and catalog.csv#row 9: 'sku: HSE-702; description: Hydraulic hose 2 meter; category: Hydraulics; unit_price: 76; currency: USD; lead_days: 6; stock: 15' / 'sku: MTR-880; description: 24 volt actuator motor; category: Electrical; unit_price: 415; currency: USD; lead_days: 28; stock: 3'"
+  ],
+  "corpus_warnings": []
+}

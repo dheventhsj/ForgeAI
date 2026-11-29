@@ -1,72 +1,66 @@
 # ForgeAI — The Agent That Builds Agents
 
-ForgeAI turns a natural-language brief and knowledge files into a declarative, source-grounded agent, a corpus-derived evaluation set, an evidence-based scorecard, and a portable bundle. It is built around the OceanAI Jr. GenAI Engineer assignment and works across domains.
+ForgeAI is my submission for the OceanAI Jr. GenAI Engineer assignment. It takes a short brief and a set of knowledge files, then builds a source-grounded agent, creates evaluation cases from the documents, checks the agent, and packages the results.
 
-## Try the Vercel product
+The goal is to make each run inspectable: you can review the requirements, evidence, evaluation results, quality report, and exported agent instead of relying on a chat response alone.
 
-The Vercel version pairs the Python factory with a responsive browser interface. Enter a brief, upload approved sources, review requirements and grounding, evaluate the generated agent, inspect per-case outcomes, chat with it, and download the agent bundle and reports.
+## Try ForgeAI
 
-The application is prepared for Vercel from the public repository [dheventhsj/ForgeAI](https://github.com/dheventhsj/ForgeAI). Import the repository in Vercel using branch `main`. See [DEPLOYMENT.md](DEPLOYMENT.md) for details and optional compute protection.
+- **Hosted app:** [Open ForgeAI](https://forge-ai-alpha-ten.vercel.app/)
+- **Demo video:** [Watch or download the walkthrough]Get it From Files
+- **GitHub repository:** [dheventhsj/ForgeAI](https://github.com/dheventhsj/ForgeAI)
 
-Vercel's serverless request/response limit means the hosted UI caps source files at 1.5 MB total and the portable bundle at 2.5 MB. The hosted demo is stateless: the current agent bundle stays in the browser during that tab session, and there is no server-side run history. Download the bundle to keep it. Do not upload sensitive documents. The compute endpoints can be protected by setting `FORGEAI_DEMO_ACCESS_KEY` in Vercel.
+To try the hosted app, enter a brief, upload supported knowledge files, and select **Inspect sources & build agent**. You can review the results and try the agent in the playground.
 
-## Local quick start
+The hosted app accepts PDF, DOCX, CSV, Markdown, and TXT files. The total upload limit is 1.5 MB, and the generated bundle is limited to 2.5 MB. Vercel runs builds in temporary workspaces, so there is no persistent server-side run history. Download the bundle if you want to keep it after the session. Do not upload confidential or personal documents.
 
-Requires Python 3.12.
+## How a run works
+
+1. **Intake:** ForgeAI reads the brief and documents, records structured requirements, and can ask up to five clarifying questions.
+2. **Groundability:** It checks whether the documents support the requested capabilities and records gaps that need careful handling.
+3. **Agent generation:** It creates a declarative agent definition containing a system prompt, retrieval settings, selected tools, and an output contract.
+4. **Evaluation generation:** It creates at least 20 source-derived checks, including answerable questions, unsupported requests, and cases involving ambiguity or multiple documents where the corpus allows.
+5. **Evaluation and improvement:** A deterministic judge checks expected content, citations, and refusal behavior. ForgeAI classifies failures and can make up to three targeted retrieval adjustments, keeping a change only when the score improves.
+6. **Reporting and export:** It saves the scorecards, per-case evidence, quality report, and portable agent bundle.
+
+The project includes a command-line runner, a FastAPI service, and a local Streamlit interface. The hosted app uses a browser interface backed by stateless FastAPI endpoints.
+
+## Assignment coverage
+
+| Requirement | Implementation and evidence |
+|---|---|
+| Intake interviewer and structured requirements | `forgeai/intake.py`, `forgeai/schemas.py`, and `artifacts/*/requirements.json` |
+| Groundability guard | `forgeai/intake.py` and `artifacts/*/groundability.json` |
+| Declarative agent definition and selective tool use | `forgeai/generator.py`, `forgeai/tools.py`, and `artifacts/*/agent_definition.json` |
+| Generated evaluation set with at least 20 cases | `forgeai/evaluation.py`, `demos/*/prompt.md`, and `artifacts/*/evaluation_set.json` |
+| Automated judge | `forgeai/evaluation.py` and `artifacts/*/evaluation_results.json` |
+| Failure classification and targeted optimization, capped at three iterations | `forgeai/orchestrator.py` and `artifacts/*/iteration_log.json` |
+| Scorecards and quality reports | `artifacts/*/scorecards.json` and `artifacts/*/quality_report.md` |
+| Runnable generic agent | `forgeai/runtime.py`, `forgeai/cli.py`, and `forgeai/api.py` |
+| Two end-to-end demos with committed artifacts | `demos/workforce_policy/`, `demos/marine_procurement/`, and the matching folders in `artifacts/` |
+
+The project also includes a requirements review checkpoint, a browser UI, and Vercel hosting. Prompt tournaments, token or latency budget enforcement, a human-written baseline comparison, and document-change regression mode are not implemented.
+
+## Demonstration runs
+
+Run `python scripts/run_demos.py` to regenerate the included runs.
+
+| Run | Documents | Evaluation result |
+|---|---|---:|
+| Workforce policy | Fictional leave, travel, and site safety handbooks | 30/30 checks passed |
+| Marine procurement | Fictional supplier terms, purchasing rules, and a parts catalog | 31/31 checks passed |
+| Greenhouse operations | Fictional irrigation and nutrient safety notes; an unseen domain | 20/20 checks passed |
+
+These runs use synthetic documents and the deterministic evidence runtime. They made zero model calls. The scores measure token coverage, citation checks, and refusal behavior; they are not estimates of semantic accuracy. The reports in each artifact folder describe the scoring method and its limitations.
+
+The source files and their generation prompts are in `demos/`. The complete run outputs—including requirements, definitions, evaluation sets, transcripts, iteration logs, scorecards, reports, and bundles—are in `artifacts/`.
+
+## Run locally
+
+ForgeAI requires Python 3.12. From the repository root, create an environment and install the project:
 
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-streamlit run frontend/app.py
-```
-
-The local Streamlit interface supports up to 20 MiB per file and 100 MiB total corpus size. The deterministic provider needs no API key or GPU. To run the local API separately:
-
-```powershell
-uvicorn forgeai.api:app --host 127.0.0.1 --port 8000
-```
-
-Keep that API on localhost. Vercel uses the stateless `/cloud/build` and `/cloud/chat` endpoints; its filesystem cannot serve as persistent run storage.
-
-## Product workflow
-
-1. Submit a natural-language brief and supported source files (PDF, DOCX, CSV, Markdown, or TXT).
-2. Inspect structured requirements and corpus grounding.
-3. Generate a portable declarative agent with only relevant tools from the four-tool registry.
-4. Generate at least 20 source-derived checks, run them, and inspect the deterministic scorecard and case evidence.
-5. Apply up to three targeted retrieval adjustments when configured.
-6. Download the source-grounded agent bundle and reports.
-
-## Verified demo evidence
-
-Run `python scripts/run_demos.py` to regenerate the two assignment demos and unseen-domain demo. Generated evidence, case transcripts, scorecards, quality reports, and bundles are checked in under `artifacts/`.
-
-| Run | Cases passed | Score | Judge calls |
-|---|---:|---:|---:|
-| Workforce policy | 30/30 | 100% | 0 |
-| Marine procurement | 31/31 | 100% | 0 |
-| Unseen greenhouse | 20/20 | 100% | 0 |
-
-These scores are deterministic token-coverage, citation, and refusal checks on synthetic sources. They are not estimates of semantic accuracy, and no model was called in these runs. Optional local Ollama answer synthesis exists but was not verified against a real model.
-
-## Design and limits
-
-- Ingestion safely handles PDF, DOCX, CSV, Markdown, and text. DOCX parsing uses bounded standard-library parsing.
-- Groundability and retrieval use lexical heuristics, not embeddings; deterministic checks cannot prove semantic entailment.
-- Vercel builds and chats in temporary per-request workspaces. No server-side run history persists across function calls.
-- The public API/UI have no built-in account system, malware scanning, or tenant isolation. An optional access code can protect Vercel compute endpoints.
-- Prompt tournaments, token/latency budgeting, and source-change regression mode are not implemented.
-
-## Project map
-
-- `forgeai/`: ingestion, intake, retrieval, schemas, tools, runtime, evaluation, orchestration, API, CLI.
-- `web/`: responsive Vercel browser UI.
-- `frontend/`: local Streamlit interface.
-- `demos/`: synthetic source corpora and generation prompts.
-- `artifacts/`: actual local run evidence and portable bundles.
-- `tests/`: unit, API, and end-to-end checks.
-- `REQUIREMENTS_TRACEABILITY.md`: assignment mapping.
-- `DEMO_GUIDE.md`, `EVALUATION_METHODOLOGY.md`, `ARCHITECTURE.md`, `SECURITY.md`: implementation details.
-
-MIT license; see [LICENSE](LICENSE).
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev,ui]"

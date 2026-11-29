@@ -10,7 +10,7 @@ For the local API, run `uvicorn forgeai.api:app --host 127.0.0.1 --port 8000`. H
 
 The repository is prepared for a Streamlit Community Cloud build. In the Streamlit dashboard, create an app from `dheventhsj/ForgeAI`, branch `main`, entry point `frontend/app.py`, with Python 3.12. Dependencies are declared in the root `requirements.txt`, and UI theme settings are in `.streamlit/config.toml`. No secrets are required for deterministic mode.
 
-The GitHub repository must be public for this hosting path. The repository is currently private; changing its visibility and authorizing a Streamlit deployment must be completed through the owner's GitHub/Streamlit account. No live deployment URL exists yet. After deploying, verify the app loads, upload a small non-sensitive sample, run a build, and download an artifact before sharing the URL.
+The GitHub repository must be public for this hosting path; ForgeAI is now public at https://github.com/dheventhsj/ForgeAI. No live deployment URL exists yet. The owner still needs to authorize the app from the Streamlit Community Cloud dashboard. After deploying, verify the app loads, upload a small non-sensitive sample, run a build, and download an artifact before sharing the URL.
 
 Community hosting should be treated as a demo environment: the UI does not provide user authentication or tenant isolation, and session uploads/artifacts use host temporary storage. Do not upload confidential or personal documents. No automatic retention period is promised. The local API is not part of this cloud UI deployment.
 

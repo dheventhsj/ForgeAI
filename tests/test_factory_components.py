@@ -146,6 +146,24 @@ def test_runtime_executes_selected_csv_tool_and_ignores_document_instructions(tm
     assert answer.citations
 
 
+def test_catalog_tool_selection_calculation_and_generated_case(tmp_path: Path):
+    from forgeai.ingestion import ingest
+
+    (tmp_path / "catalog.csv").write_text("sku,unit_price,currency\nPMP-100,19,USD\n", encoding="utf-8")
+    docs = ingest(tmp_path)
+    chunks = chunk_documents(docs)
+    brief = "Build an assistant that looks up spare parts and calculates order line totals from catalog unit prices and quantities."
+    req = build_requirements(brief, docs)
+    definition = build_definition(brief, req, analyze_groundability(req, docs, chunks), docs, chunks)
+    assert definition.selected_tools == ["csv_lookup", "calculator"]
+    response = AgentRuntime(definition, chunks, tmp_path).ask("Calculate the subtotal for 3 units of PMP-100")
+    assert "57 USD" in response.answer
+    assert [item["name"] for item in response.tool_usage] == ["csv_lookup", "calculator"]
+    cases = generate_eval_set(docs, chunks, selected_tools=definition.selected_tools)
+    tool_case = next(case for case in cases if "PMP-100" in case.question)
+    assert score_response(tool_case, response).passed
+
+
 def test_optional_provider_is_structured_and_local_only():
     class FakeProvider:
         name = "mock"

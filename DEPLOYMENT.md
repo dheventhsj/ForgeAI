@@ -1,18 +1,27 @@
 # Deployment and local operations
 
-## Local
+## Local review
 
-Use Python 3.12 and install with `python -m pip install -r requirements.lock`. Start the API with `uvicorn forgeai.api:app --host 127.0.0.1 --port 8000`; start Streamlit in a second terminal with `streamlit run frontend/app.py`. Health is available at `/health`; OpenAPI docs are at `/docs`.
+Use Python 3.12. Install with `python -m pip install -r requirements.txt`, then launch the product UI with `streamlit run frontend/app.py`. The UI includes brief intake, browser file uploads, requirements review, build/evaluation, agent chat, and artifact downloads. The deterministic provider needs no API key. Files are staged in a random per-session workspace beneath the system temporary directory unless `FORGEAI_SESSION_ROOT` is set.
 
-`FORGEAI_DOCUMENT_ROOT` constrains accessible source folders, `FORGEAI_ARTIFACT_ROOT` selects run outputs, and `FORGEAI_DB_PATH` selects the SQLite event store. No keys are required. Do not bind publicly without authentication and isolation.
+For the local API, run `uvicorn forgeai.api:app --host 127.0.0.1 --port 8000`. Health is at `/health`, OpenAPI docs at `/docs`, and bounded local uploads at `POST /uploads`. Restrict API source folders with `FORGEAI_DOCUMENT_ROOT`; set `FORGEAI_ARTIFACT_ROOT` and `FORGEAI_DB_PATH` for run outputs and event storage. The API is unauthenticated: keep it bound to localhost and do not expose it publicly.
 
-To try optional local inference, install and start Ollama, then pull an open model such as `qwen2.5:3b`. Set `FORGEAI_MODEL_PROVIDER=ollama` and optionally change `FORGEAI_OLLAMA_MODEL`. The adapter accepts only a local HTTP endpoint on port 11434, sets temperature to zero, requests JSON, bounds context and timeout, validates the returned schema, and abstains on invalid responses. Ollama was not installed on the development host, so real-model latency, output quality, and end-to-end use are not verified. Only runtime answer synthesis is model-backed; requirements, groundability, eval generation, judging, and optimization remain deterministic.
+## Streamlit Community Cloud
+
+The repository is prepared for a Streamlit Community Cloud build. In the Streamlit dashboard, create an app from `dheventhsj/ForgeAI`, branch `main`, entry point `frontend/app.py`, with Python 3.12. Dependencies are declared in the root `requirements.txt`, and UI theme settings are in `.streamlit/config.toml`. No secrets are required for deterministic mode.
+
+The GitHub repository must be public for this hosting path. The repository is currently private; changing its visibility and authorizing a Streamlit deployment must be completed through the owner's GitHub/Streamlit account. No live deployment URL exists yet. After deploying, verify the app loads, upload a small non-sensitive sample, run a build, and download an artifact before sharing the URL.
+
+Community hosting should be treated as a demo environment: the UI does not provide user authentication or tenant isolation, and session uploads/artifacts use host temporary storage. Do not upload confidential or personal documents. No automatic retention period is promised. The local API is not part of this cloud UI deployment.
 
 ## Containers
 
-`Dockerfile` and `docker-compose.yml` provide a local API/UI arrangement with persistent artifact storage. The current backend is deterministic and does not need Ollama. A model service is deliberately not bundled; no model-backed execution has been verified.
+`Dockerfile` and `docker-compose.yml` describe a local API/UI arrangement with persistent artifact and session volumes. Docker was unavailable during verification, so image build and container startup have not been confirmed. Do not publish the unauthenticated API port.
+
+## Optional local model
+
+For optional local inference, install and start Ollama, pull a model such as `qwen2.5:3b`, set `FORGEAI_MODEL_PROVIDER=ollama`, and optionally set `FORGEAI_OLLAMA_MODEL`. The adapter uses a local endpoint, bounded context and timeout, structured output validation, and abstention on invalid output. Ollama was not installed here; model-backed runtime quality and latency remain unverified. Intake, groundability, evaluation generation, judging, and optimization remain deterministic.
 
 ## CI and checks
 
-GitHub Actions runs Ruff and pytest on Python 3.12. Run `ruff check .` and `pytest` locally. GitHub hosting, CI execution, and a public URL have not been verified from this workspace.
-
+GitHub Actions is configured to run Ruff and pytest on Python 3.12. Local verification commands are `ruff check .`, `pytest -q`, and `python -m pip check`. A passing local run does not imply hosted CI or cloud deployment has run.

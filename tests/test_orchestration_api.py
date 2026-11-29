@@ -27,6 +27,11 @@ def test_pipeline_writes_valid_artifacts_and_persists_states(tmp_path: Path):
     cases = json.loads((output / "evaluation_set.json").read_text(encoding="utf-8"))
     assert len(cases) >= 20
     assert (output / "quality_report.json").exists()
+    assert (output / "quality_report.md").exists()
+    assert (output / "input_brief.md").read_text(encoding="utf-8").startswith("Build a visitor")
+    transcript = json.loads((output / "evaluation_transcript.json").read_text(encoding="utf-8"))
+    assert len(transcript) == len(cases)
+    assert all("response" in row and "deterministic_checks" in row["score"] for row in transcript)
     iteration_log = json.loads((output / "iteration_log.json").read_text(encoding="utf-8"))
     assert len(iteration_log) <= 3
     assert (output / "agent_bundle.zip").is_file()
@@ -48,6 +53,19 @@ def test_api_health_and_rejects_outside_document_root(tmp_path: Path, monkeypatc
     assert client.get("/health").status_code == 200
     response = client.post("/runs", json={"brief": "Build an assistant for visitors", "documents_path": str(Path("C:/")), "max_iterations": 0})
     assert response.status_code in (400, 422)
+
+
+def test_api_uploads_are_bounded_and_server_named(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("FORGEAI_DOCUMENT_ROOT", str(tmp_path))
+    client = TestClient(app)
+    response = client.post("/uploads", files=[("files", ("guide.md", b"# Access\nVisitors stay with a host.", "text/markdown"))])
+    assert response.status_code == 201
+    result = response.json()
+    upload_dir = Path(result["documents_path"])
+    assert upload_dir.parent == tmp_path / ".forgeai_uploads"
+    assert (upload_dir / "guide.md").read_text(encoding="utf-8").startswith("# Access")
+    unsafe = client.post("/uploads", files=[("files", ("../guide.md", b"unsafe", "text/markdown"))])
+    assert unsafe.status_code == 415
 
 
 def test_api_build_export_and_chat_round_trip(tmp_path: Path, monkeypatch):

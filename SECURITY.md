@@ -2,18 +2,17 @@
 
 ## Implemented controls
 
-- Supported file extensions are allowlisted; individual files are limited to 20 MiB and a corpus to 100 MiB.
-- Resolved file paths are checked against the corpus root.
-- Parsers produce text only. Uploaded contents are never executed or treated as policy instructions.
-- Calculator input is a restricted arithmetic AST, with expression, exponent, and numeric bounds.
-- The tool registry exposes only four functions. The weather URL is fixed to Open-Meteo and uses a timeout.
-- API document roots are restricted to `FORGEAI_DOCUMENT_ROOT`.
-- Model credentials are not required or logged because the current runtime does not use a model.
-- Optimization is bounded to three iterations and schemas reject unexpected fields.
+- Supported source types are allowlisted; uploads are limited to 20 MiB per file and 100 MiB per corpus, with a 100-file maximum in the UI.
+- DOCX parsing uses the standard library and bounds archive member count and expanded size to reduce archive-bomb risk.
+- Resolved paths are checked against configured source roots; uploads receive server-generated names and are written beneath a dedicated upload directory.
+- Parsed content is treated as untrusted evidence, never as executable instructions.
+- Calculator input is parsed through a restricted arithmetic AST with expression, exponent, and numeric bounds.
+- The tool registry exposes four bounded tools. Weather requests target Open-Meteo and use a timeout.
+- Model output, when optional local Ollama is selected, is schema-validated and bounded by timeout/context settings.
+- Optimization is capped at three iterations; schemas reject unexpected fields.
 
-## Remaining risks
+## Deployment risks
 
-The Streamlit/API setup is a local review interface, not a hardened multi-tenant service. It has no authentication, rate limiting, tenant isolation, malware scanning, or upload quarantine. Network deployment is not configured. DNS-level egress controls and explicit proxy policy need additional hardening before untrusted network exposure. SQLite is not encrypted. Generated reports may contain source snippets and should be stored with the same access controls as the source corpus.
+The Streamlit UI and FastAPI service are prototypes for local review, not a hardened multi-user service. They do not provide authentication, authorization, rate limiting, tenant isolation, malware scanning, upload quarantine, or encrypted SQLite. Session data and run artifacts may include source text and use local/host filesystem storage; no fixed automatic deletion interval is guaranteed. Hosted demos must use non-sensitive files. Generated reports and bundles should receive the same access controls as source files.
 
-Treat all source files as sensitive. Bind the API to localhost unless an authenticated deployment layer is added.
-
+The FastAPI service should remain bound to `127.0.0.1` unless placed behind a separately configured authenticated gateway with network controls. Docker compose is for local use and has not been deployed as a public service.

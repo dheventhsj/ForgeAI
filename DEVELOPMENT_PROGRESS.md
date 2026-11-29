@@ -14,21 +14,21 @@
 
 ## Phases 11–12 — Demonstrations and unseen domain
 
-- Ran the workforce policy and marine procurement pipelines on their synthetic source folders. Each generated 30 cases and passed 30/30 under the deterministic judge.
+- Ran the workforce policy and marine procurement pipelines on their synthetic source folders. Workforce generated 30 cases and passed 30/30; marine generated 31 cases and passed 31/31, including a catalog-price calculator case.
 - Ran an unseen greenhouse operations corpus through the same pipeline. It generated 20 cases and passed 20/20 under that judge.
 - The score is token coverage, citation, and refusal compliance. These results do not establish semantic accuracy or LLM quality; reports disclose this and record zero model calls.
 
 ## Phases 13–18 — Product, documentation, and audit
 
 - Added the API/Streamlit interface, deployment files, pinned dependency lock, security notes, evaluation methodology, prompt contracts, interview guide, synthetic-corpus prompts, and actual generated run artifacts.
-- Verification: 27 pytest tests passed; Ruff passed; `pip check` reported no broken requirements. The API build/export/chat round trip and bundle reload were tested.
-- Docker execution, GitHub Actions, local Ollama execution, public hosting, and deployment smoke testing remain unverified because the host lacks Docker/Ollama and no hosting credentials were provided.
+- Verification: 30 pytest tests passed; Ruff passed; `pip check` reported no broken requirements; module compilation passed. The API build/export/chat and browser upload paths are covered. DOCX ingestion uses bounded standard-library parsing.
+- Docker execution, GitHub Actions, local Ollama execution, public hosting, and deployment smoke testing remain unverified because the host lacks Docker/Ollama and a usable deployment authorization is unavailable.
 
 ## Remaining limitations
 
 - Groundability and retrieval are lexical heuristics; the judge cannot prove semantic entailment.
 - Intake questions and requirements generation are deterministic heuristics. Ollama is used only for optional runtime answer synthesis, not intake, groundability, eval generation, judging, or optimization.
 - Optimization is limited to three retrieval-parameter attempts; no token/latency budget, tournament, human approval checkpoint, or regression mode exists.
-- API/UI have no authentication, multi-tenant isolation, or malware scanning. Do not expose them publicly as-is.
+- API/UI have no authentication, multi-tenant isolation, or malware scanning. Use only non-sensitive files in a hosted demo; do not expose the API publicly.
 - SQLite event history is durable, but resuming an interrupted run from a checkpoint is not implemented.
 

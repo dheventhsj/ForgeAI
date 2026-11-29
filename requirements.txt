@@ -1,0 +1,3 @@
+-c requirements.lock
+-e .
+streamlit==1.67.0

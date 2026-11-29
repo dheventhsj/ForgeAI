@@ -14,9 +14,9 @@ Status reflects the implementation and actual run evidence in this repository. â
 | 8. Generic runnable agent | `forgeai/runtime.py`, `forgeai/cli.py`, `forgeai/api.py` | API build/export/chat round trip; `agent_bundle.zip` artifacts | Implemented; deterministic excerpts by default; optional Ollama adapter not run on host |
 | 9. Two end-to-end demos | `demos/`, `artifacts/`, `scripts/run_demos.py` | Actual 30-case runs, case results, definitions, logs, scorecards, bundles | Implemented and executed; synthetic data |
 | Additional unseen-domain run | `demos/unseen_greenhouse/`, `artifacts/unseen_greenhouse/` | Actual 20-case run and scorecard | Implemented and executed |
-| Recommended API, UI, deployment, CI | FastAPI, Streamlit, Docker, Actions | FastAPI integration tests; configuration files; Docker unavailable here | Partial: local API/UI configured; no hosting, Docker run, or public URL verified |
+| Recommended API, UI, deployment, CI | FastAPI upload/build/chat endpoints, Streamlit multi-tab UI, Docker, Actions, Cloud instructions | FastAPI integration tests; UI upload/build flow; deployment config and docs; Docker unavailable here | Local API/UI implemented; hosted deployment, Docker execution, and public URL not verified |
 
-Optional stretch status: local Ollama adapter and Streamlit interface are implemented; real-model use is unverified. Prompt tournament, human approval checkpoint, token/latency budget, and document-change regression mode are not implemented. The three-iteration cap is implemented but is not a token budget.
+Optional stretch status: local Ollama adapter and Streamlit interface are implemented; real-model use is unverified. Prompt tournament, token/latency budget and document-change regression mode are not implemented. The UI includes a requirements review checkpoint. The three-iteration cap is implemented but is not a token budget.
 
-Run evidence uses a deterministic judge and synthetic documents. A 100% score is scoped to those checks and is not a semantic-quality claim. Real Ollama, Docker, CI, and hosted deployment remain unverified.
+Run evidence uses a deterministic judge and synthetic documents. A 100% score is scoped to those checks and is not a semantic-quality claim. Real Ollama, Docker, CI, and hosted deployment remain unverified; Cloud account authorization and repository visibility remain activation steps.
 

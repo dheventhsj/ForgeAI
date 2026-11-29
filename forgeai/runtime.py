@@ -44,9 +44,11 @@ class AgentRuntime:
         self.definition = definition
         self.chunks = chunks
         self.source_root = Path(source_root).resolve() if source_root else None
-        self.provider = provider if provider is not None else provider_from_environment()
-        if self.provider is None and "FORGEAI_MODEL_PROVIDER" not in os.environ and definition.model.get("provider") == "ollama":
-            self.provider = OllamaProvider(
+        self.provider = provider
+        if self.provider is None and definition.model.get("provider") == "ollama":
+            configured = provider_from_environment() if os.getenv("FORGEAI_MODEL_PROVIDER", "").strip().lower() == "ollama" else None
+            self.provider = configured or OllamaProvider(
+                base_url=os.getenv("FORGEAI_OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
                 model=str(definition.model.get("model", "qwen2.5:3b")),
                 timeout=float(definition.model.get("timeout_seconds", 45)),
                 context_length=int(definition.model.get("context_length", 4096)),
@@ -110,22 +112,25 @@ class AgentRuntime:
             return AgentResponse(answer="I cannot determine how a general rule applies to your individual circumstances from these documents. Please provide the relevant context or ask the responsible administrator.", citations=[], abstained=True, retrieved_chunk_ids=[])
         if "current_date" in selected and re.search(r"\b(today|current date|what date)\b", question, re.IGNORECASE):
             date = execute_tool("current_date", {})
-            return AgentResponse(answer=f"The current UTC date is {date}.", citations=["[tool:current_date]"], abstained=False, retrieved_chunk_ids=[])
+            return AgentResponse(answer=f"The current UTC date is {date}.", citations=["[tool:current_date]"], abstained=False, retrieved_chunk_ids=[], tool_usage=[{"name": "current_date", "status": "success"}])
         if "calculator" in selected:
             expression = re.search(r"(?<![A-Za-z0-9])\d+(?:\.\d+)?\s*(?:[+*/%-]|\bdivided by\b|\btimes\b)\s*\d+(?:\.\d+)?", question, re.IGNORECASE)
             if expression:
                 expr = expression.group().replace("divided by", "/").replace("times", "*")
-                result = execute_tool("calculator", {"expression": expr})
-                return AgentResponse(answer=f"The calculated result is {result:g}.", citations=["[tool:calculator]"], abstained=False, retrieved_chunk_ids=[])
+                try:
+                    result = execute_tool("calculator", {"expression": expr})
+                    return AgentResponse(answer=f"The calculated result is {result:g}.", citations=["[tool:calculator]"], abstained=False, retrieved_chunk_ids=[], tool_usage=[{"name": "calculator", "status": "success"}])
+                except (ValueError, ArithmeticError, OverflowError):
+                    return AgentResponse(answer="I could not safely evaluate that calculation.", citations=[], abstained=True, retrieved_chunk_ids=[], tool_usage=[{"name": "calculator", "status": "failed"}], limitations=["The requested calculation was invalid or outside configured bounds."])
         if "public_weather" in selected:
             coords = re.search(r"(-?\d{1,2}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)", question)
             if coords:
                 try:
                     data = execute_tool("public_weather", {"latitude": float(coords.group(1)), "longitude": float(coords.group(2))})
                     current = data.get("current", {})
-                    return AgentResponse(answer=f"Open-Meteo current conditions: {json.dumps(current, sort_keys=True)}.", citations=["[tool:public_weather (Open-Meteo)]"], abstained=False, retrieved_chunk_ids=[])
+                    return AgentResponse(answer=f"Open-Meteo current conditions: {json.dumps(current, sort_keys=True)}.", citations=["[tool:public_weather (Open-Meteo)]"], abstained=False, retrieved_chunk_ids=[], tool_usage=[{"name": "public_weather", "status": "success"}])
                 except (OSError, ValueError, TypeError, KeyError):
-                    return AgentResponse(answer="The approved weather service is unavailable or returned invalid data.", citations=[], abstained=True, retrieved_chunk_ids=[])
+                    return AgentResponse(answer="The approved weather service is unavailable or returned invalid data.", citations=[], abstained=True, retrieved_chunk_ids=[], tool_usage=[{"name": "public_weather", "status": "failed"}], limitations=["Live weather could not be verified."])
         if "csv_lookup" in selected and self.source_root:
             item = re.search(r"\b[A-Z]{3}-\d{3}\b", question, re.IGNORECASE)
             if item:
@@ -136,11 +141,30 @@ class AgentRuntime:
                     with resolved.open("r", newline="", encoding="utf-8-sig") as stream:
                         reader = csv.DictReader(stream)
                         key = (reader.fieldnames or ["sku"])[0]
-                    rows = execute_tool("csv_lookup", {"path": resolved, "key": key, "value": item.group()}, allowed_root=self.source_root)
+                    try:
+                        rows = execute_tool("csv_lookup", {"path": resolved, "key": key, "value": item.group()}, allowed_root=self.source_root)
+                    except (OSError, ValueError, csv.Error):
+                        return AgentResponse(answer="The approved catalog lookup failed; no result can be verified.", citations=[], abstained=True, retrieved_chunk_ids=[], tool_usage=[{"name": "csv_lookup", "status": "failed"}], limitations=["The catalog could not be read safely."])
                     if rows:
                         with resolved.open("r", newline="", encoding="utf-8-sig") as stream:
                             row_num = next((n for n, row in enumerate(csv.DictReader(stream), 2) if row == rows[0]), 2)
-                        return AgentResponse(answer=f"{'; '.join(f'{k}: {v}' for k, v in rows[0].items())} [source:{csv_file.name}#row {row_num}]", citations=[f"[{csv_file.name}#row {row_num}]"], abstained=False, retrieved_chunk_ids=[])
+                        citation = f"[{csv_file.name}#row {row_num}]"
+                        quantity_match = re.search(r"\b(\d+)\s*(?:units?|pieces?|pcs?)\b", question, re.IGNORECASE)
+                        if quantity_match and "calculator" in selected:
+                            price_key = next((k for k in rows[0] if re.search(r"(unit_)?(price|cost)", k, re.IGNORECASE)), None)
+                            currency_key = next((k for k in rows[0] if "currency" in k.casefold()), None)
+                            price_match = re.search(r"\d+(?:\.\d+)?", rows[0].get(price_key, "")) if price_key else None
+                            if price_match:
+                                quantity = int(quantity_match.group(1))
+                                unit_price = float(price_match.group())
+                                try:
+                                    subtotal = execute_tool("calculator", {"expression": f"{quantity} * {unit_price}"})
+                                except (ValueError, ArithmeticError, OverflowError):
+                                    return AgentResponse(answer="The catalog item was found, but its subtotal could not be safely calculated.", citations=[citation], abstained=True, retrieved_chunk_ids=[], tool_usage=[{"name": "csv_lookup", "status": "success"}, {"name": "calculator", "status": "failed"}], limitations=["Freight, duties, and taxes are not included unless explicitly documented."])
+                                currency = rows[0].get(currency_key, "") if currency_key else ""
+                                answer = f"Subtotal for {quantity} units of {item.group()}: {subtotal:g} {currency}. Unit price: {rows[0][price_key]} {currency}. Freight, duties, and taxes are excluded. {citation}"
+                                return AgentResponse(answer=answer, citations=[citation], abstained=False, retrieved_chunk_ids=[], tool_usage=[{"name": "csv_lookup", "status": "success"}, {"name": "calculator", "status": "success"}], limitations=["This subtotal uses the catalog unit price only; it excludes freight, duties, and taxes."])
+                        return AgentResponse(answer=f"{'; '.join(f'{k}: {v}' for k, v in rows[0].items())} [source:{csv_file.name}#row {row_num}]", citations=[citation], abstained=False, retrieved_chunk_ids=[], tool_usage=[{"name": "csv_lookup", "status": "success"}])
         retrieval = self.definition.retrieval
         results = self.retriever.search(question, top_k=int(retrieval.get("top_k", 4)))
         threshold = float(retrieval.get("minimum_score", 0.20))
@@ -185,5 +209,5 @@ class AgentRuntime:
                 return AgentResponse(answer="The configured local model is unavailable or returned an invalid response; I am abstaining.", citations=[], abstained=True, retrieved_chunk_ids=[])
         # This deterministic baseline returns source excerpts, not model-generated synthesis.
         answer = "\n".join(f"{snippet} {citation}" for snippet, citation in zip(snippets, citations))
-        return AgentResponse(answer=answer, citations=citations, abstained=False, retrieved_chunk_ids=[c.chunk_id for c, _ in eligible[:3]])
+        return AgentResponse(answer=answer, citations=citations, abstained=False, retrieved_chunk_ids=[c.chunk_id for c, _ in eligible[:3]], limitations=["This answer returns source excerpts; it does not synthesize or infer beyond them."])
 

@@ -5,12 +5,17 @@ from __future__ import annotations
 import csv
 import hashlib
 import re
+import xml.etree.ElementTree as ET
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
 SUPPORTED = {".txt", ".md", ".csv", ".pdf", ".docx"}
 MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_CORPUS_BYTES = 100 * 1024 * 1024
+MAX_DOCX_EXPANDED_BYTES = 40 * 1024 * 1024
+MAX_DOCX_MEMBERS = 2_000
+DOCX_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
 @dataclass(frozen=True)
@@ -102,20 +107,46 @@ def _parse(path: Path) -> list[tuple[str, str]]:
             raise ValueError(f"Could not parse PDF {path.name}: {exc}") from exc
     if suffix == ".docx":
         try:
-            from docx import Document
-
-            doc = Document(path)
+            with zipfile.ZipFile(path) as archive:
+                members = archive.infolist()
+                if len(members) > MAX_DOCX_MEMBERS:
+                    raise ValueError("DOCX contains too many archive members")
+                expanded_size = sum(member.file_size for member in members)
+                if expanded_size > MAX_DOCX_EXPANDED_BYTES:
+                    raise ValueError(f"DOCX expands beyond the configured {MAX_DOCX_EXPANDED_BYTES}-byte limit")
+                document_xml = archive.read("word/document.xml")
+            root = ET.fromstring(document_xml)
+            body = root.find(f"{DOCX_NS}body")
+            if body is None:
+                raise ValueError("DOCX has no document body")
             sections = []
             current_heading = "document"
-            for i, para in enumerate(doc.paragraphs, 1):
-                if para.text.strip():
-                    style = para.style.name if para.style else "paragraph"
-                    if style.startswith("Heading") or style == "Title":
-                        current_heading = f"section: {para.text.strip()}"
-                    sections.append((f"{current_heading}, paragraph {i}", para.text.strip()))
-            for i, table in enumerate(doc.tables, 1):
-                for rownum, row in enumerate(table.rows, 1):
-                    sections.append((f"table {i}, row {rownum}", " | ".join(c.text for c in row.cells)))
+            paragraph_number = 0
+            table_number = 0
+            for block in body:
+                if block.tag == f"{DOCX_NS}p":
+                    paragraph_number += 1
+                    text = "".join(node.text or "" for node in block.iter(f"{DOCX_NS}t")).strip()
+                    if not text:
+                        continue
+                    style_node = block.find(f"{DOCX_NS}pPr/{DOCX_NS}pStyle")
+                    style = style_node.get(f"{DOCX_NS}val", "") if style_node is not None else ""
+                    if style == "Title" or style.startswith("Heading"):
+                        current_heading = f"section: {text}"
+                    sections.append((f"{current_heading}, paragraph {paragraph_number}", text))
+                elif block.tag == f"{DOCX_NS}tbl":
+                    table_number += 1
+                    for row_number, row in enumerate(block.findall(f"{DOCX_NS}tr"), 1):
+                        cells = []
+                        for cell in row.findall(f"{DOCX_NS}tc"):
+                            cell_text = " ".join(
+                                "".join(node.text or "" for node in para.iter(f"{DOCX_NS}t")).strip()
+                                for para in cell.findall(f"{DOCX_NS}p")
+                            ).strip()
+                            cells.append(cell_text)
+                        text = " | ".join(cells).strip()
+                        if text:
+                            sections.append((f"table {table_number}, row {row_number}", text))
             return sections
         except Exception as exc:
             raise ValueError(f"Could not parse DOCX {path.name}: {exc}") from exc

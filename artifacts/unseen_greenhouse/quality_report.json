@@ -1,7 +1,31 @@
 {
   "run_id": "unseen_greenhouse",
+  "agent_name": "Greenhouse operators questions Irrigation schedules Nutrient handling Assistant",
   "status": "complete",
-  "created_at": "2026-11-28T14:43:54.131930+00:00",
+  "quality_status": "Passed with limitations",
+  "created_at": "2026-11-29T05:26:34.355897+00:00",
+  "requested_capabilities": [
+    "greenhouse operators questions",
+    "irrigation schedules",
+    "nutrient handling",
+    "equipment inspections operations notes"
+  ],
+  "supported_capabilities": [
+    "equipment inspections operations notes",
+    "greenhouse operators questions",
+    "irrigation schedules",
+    "nutrient handling"
+  ],
+  "unsupported_capabilities": [],
+  "document_statistics": {
+    "files": 2,
+    "source_records": 2,
+    "chunks": 2,
+    "file_bytes": 1361
+  },
+  "selected_tools": [],
+  "tool_selection_rationale": {},
+  "baseline_score": 1.0,
   "final_scorecard": {
     "case_count": 20,
     "passed": 20,
@@ -32,14 +56,23 @@
   "categories_not_meaningfully_generated": [],
   "remaining_failures": [],
   "evidence": {
+    "input_brief": "input_brief.md",
     "requirements": "requirements.json",
     "groundability": "groundability.json",
     "definition": "agent_definition.json",
     "evaluation_set": "evaluation_set.json",
     "evaluation_results": "evaluation_results.json",
+    "evaluation_transcript": "evaluation_transcript.json",
     "iteration_log": "iteration_log.json",
     "scorecards": "scorecards.json",
+    "quality_report_markdown": "quality_report.md",
     "agent_bundle": "agent_bundle.zip"
+  },
+  "execution_duration_seconds": 0.076207,
+  "execution_statistics": {
+    "stage_count": 8,
+    "optimization_attempts": 1,
+    "resources": "Memory and CPU usage were not measured by this run."
   },
   "model_execution": {
     "provider": "deterministic-evidence-runtime",

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class StrictModel(BaseModel):
@@ -57,6 +57,7 @@ class AgentDefinition(StrictModel):
     retrieval: dict[str, Any]
     selected_tools: list[str]
     selected_tool_specs: dict[str, dict[str, Any]]
+    tool_selection_rationale: dict[str, str] = Field(default_factory=dict)
     tool_permissions: dict[str, list[str]]
     model: dict[str, Any]
     output_contract: dict[str, Any]
@@ -84,6 +85,15 @@ class AgentResponse(StrictModel):
     citations: list[str]
     abstained: bool
     retrieved_chunk_ids: list[str] = Field(default_factory=list)
+    status: Literal["answered", "abstained", "error"] = "answered"
+    tool_usage: list[dict[str, str]] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def align_status_with_abstention(self):
+        if self.status != "error":
+            self.status = "abstained" if self.abstained else "answered"
+        return self
 
 
 class CaseScore(StrictModel):
@@ -94,6 +104,9 @@ class CaseScore(StrictModel):
     passed: bool
     failure_category: str | None = None
     notes: list[str] = Field(default_factory=list)
+    deterministic_checks: dict[str, bool] = Field(default_factory=dict)
+    explanation: str = ""
+    uncertainty: str = ""
 
 
 class PipelineRequest(StrictModel):
@@ -102,6 +115,7 @@ class PipelineRequest(StrictModel):
     unattended: bool = True
     clarification_answers: dict[str, str] = Field(default_factory=dict, max_length=5)
     max_iterations: int = Field(default=3, ge=0, le=3)
+    model_provider: Literal["deterministic", "ollama"] | None = None
     run_id: str | None = None
 
 

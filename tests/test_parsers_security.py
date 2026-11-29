@@ -1,8 +1,9 @@
+import zipfile
 from pathlib import Path
 
 import pytest
-from docx import Document
 
+from forgeai import ingestion
 from forgeai.ingestion import MAX_FILE_BYTES, ingest
 
 
@@ -28,15 +29,40 @@ def write_simple_pdf(path: Path, text: str):
     path.write_bytes(pdf)
 
 
+def write_simple_docx(path: Path):
+    content_types = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+      <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+      <Default Extension="xml" ContentType="application/xml"/>
+      <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+    </Types>'''
+    relationships = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+    </Relationships>'''
+    document = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+      <w:body>
+        <w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Site policy</w:t></w:r></w:p>
+        <w:p><w:r><w:t>Visitors remain with their assigned host inside the facility.</w:t></w:r></w:p>
+        <w:tbl><w:tr><w:tc><w:p><w:r><w:t>Badge</w:t></w:r></w:p></w:tc>
+          <w:tc><w:p><w:r><w:t>Required</w:t></w:r></w:p></w:tc></w:tr></w:tbl>
+        <w:sectPr/>
+      </w:body>
+    </w:document>'''
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("[Content_Types].xml", content_types)
+        archive.writestr("_rels/.rels", relationships)
+        archive.writestr("word/document.xml", document)
+
+
 def test_pdf_and_docx_parsing_preserve_locators(tmp_path: Path):
     write_simple_pdf(tmp_path / "manual.pdf", "Leave requests require manager approval")
-    document = Document()
-    document.add_heading("Site policy", level=1)
-    document.add_paragraph("Visitors remain with their assigned host inside the facility.")
-    document.save(tmp_path / "guide.docx")
+    write_simple_docx(tmp_path / "guide.docx")
     docs = ingest(tmp_path)
     assert any(doc.source == "manual.pdf" and doc.locator == "page 1" and "manager approval" in doc.text for doc in docs)
-    assert any(doc.source == "guide.docx" and "Visitors remain" in doc.text for doc in docs)
+    assert any(doc.source == "guide.docx" and doc.locator.startswith("section: Site policy") and "Visitors remain" in doc.text for doc in docs)
+    assert any(doc.source == "guide.docx" and doc.locator == "table 1, row 1" and "Badge | Required" in doc.text for doc in docs)
 
 
 def test_corrupt_pdf_and_oversized_file_are_reported(tmp_path: Path):
@@ -55,4 +81,11 @@ def test_corrupt_pdf_and_oversized_file_are_reported(tmp_path: Path):
 def test_malformed_csv_is_not_silently_accepted(tmp_path: Path):
     (tmp_path / "bad.csv").write_text("sku,price\nABC-123,19,unexpected\n", encoding="utf-8")
     with pytest.raises(ValueError, match="Malformed CSV row"):
+        ingest(tmp_path)
+
+
+def test_docx_expanded_archive_limit_is_enforced(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(ingestion, "MAX_DOCX_EXPANDED_BYTES", 100)
+    write_simple_docx(tmp_path / "oversized.docx")
+    with pytest.raises(ValueError, match="expands beyond the configured"):
         ingest(tmp_path)

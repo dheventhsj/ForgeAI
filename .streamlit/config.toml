@@ -1,0 +1,9 @@
+[server]
+headless = true
+maxUploadSize = 20
+maxMessageSize = 100
+enableCORS = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false

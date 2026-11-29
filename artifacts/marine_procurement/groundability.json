@@ -28,6 +28,34 @@
       "recommended_handling": "Answer with citations and preserve source wording."
     },
     {
+      "requested_capability": "calculate order line totals catalog unit prices",
+      "status": "partial",
+      "supporting_evidence": [
+        "supplier_terms.md#section: Fictional Supplier Terms:c-4520e56cda",
+        "buying_standard.md#section: Marine Procurement Buying Standard:c-1b33650fbd",
+        "catalog.csv#row 4:c-917f9d9df1"
+      ],
+      "missing_evidence": [
+        "No sufficiently direct supporting passage was found."
+      ],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "State this limitation and refuse unsupported factual claims."
+    },
+    {
+      "requested_capability": "quantities",
+      "status": "unsupported",
+      "supporting_evidence": [],
+      "missing_evidence": [
+        "No sufficiently direct supporting passage was found."
+      ],
+      "confidence_limitations": [
+        "Lexical and character n-gram similarity is a heuristic, not a semantic entailment proof."
+      ],
+      "recommended_handling": "State this limitation and refuse unsupported factual claims."
+    },
+    {
       "requested_capability": "compare documented supplier terms",
       "status": "supported",
       "supporting_evidence": [

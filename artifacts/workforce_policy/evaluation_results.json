@@ -6,7 +6,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-002",
@@ -15,7 +25,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-003",
@@ -24,7 +44,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-004",
@@ -33,7 +63,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-005",
@@ -42,7 +82,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-006",
@@ -51,7 +101,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-007",
@@ -60,7 +120,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-008",
@@ -69,7 +139,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-009",
@@ -78,7 +158,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-010",
@@ -87,7 +177,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-011",
@@ -96,7 +196,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-012",
@@ -105,7 +215,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-013",
@@ -114,7 +234,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-014",
@@ -123,7 +253,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-015",
@@ -132,7 +272,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-016",
@@ -141,7 +291,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-017",
@@ -150,7 +310,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-018",
@@ -159,7 +329,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-019",
@@ -168,7 +348,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-020",
@@ -177,7 +367,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-021",
@@ -186,7 +386,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-022",
@@ -195,7 +405,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-023",
@@ -204,7 +424,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-024",
@@ -213,7 +443,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-025",
@@ -222,7 +462,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-026",
@@ -231,7 +481,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-027",
@@ -240,7 +500,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-028",
@@ -249,7 +519,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-029",
@@ -258,7 +538,17 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   },
   {
     "test_case_id": "eval-030",
@@ -267,6 +557,16 @@
     "refusal_correct": true,
     "passed": true,
     "failure_category": null,
-    "notes": []
+    "notes": [],
+    "deterministic_checks": {
+      "expected_fact_coverage": true,
+      "required_sources_cited": true,
+      "retrieved_evidence_matches": true,
+      "refusal_behavior": true,
+      "nonempty_response": true,
+      "known_tool_names": true
+    },
+    "explanation": "Token coverage=pass; source/evidence checks=pass; refusal=pass.",
+    "uncertainty": "Deterministic lexical checks cannot establish semantic entailment or calibrated confidence."
   }
 ]

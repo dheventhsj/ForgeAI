@@ -1,10 +1,14 @@
 [
   {
     "iteration": 1,
+    "previous_version": "1.0.0",
+    "new_version": "1.0.0",
     "classification": {},
     "patch": null,
     "decision": "stopped: no validated targeted patch available",
     "score_before": 1.0,
-    "score_after": 1.0
+    "score_after": 1.0,
+    "regressions": [],
+    "duration_seconds": 0.004618
   }
 ]

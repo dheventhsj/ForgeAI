@@ -10,7 +10,7 @@ from forgeai.schemas import PipelineRequest
 
 DEMOS = [
     ("workforce_policy", "Build an assistant that answers shore staff questions about workforce leave, travel expenses, and site safety using the approved handbook documents."),
-    ("marine_procurement", "Build an assistant for marine procurement staff to look up spare parts, compare documented supplier terms, and follow purchase approval rules."),
+    ("marine_procurement", "Build an assistant for marine procurement staff to look up spare parts, calculate order line totals using catalog unit prices and quantities, compare documented supplier terms, and follow purchase approval rules."),
     ("unseen_greenhouse", "Build an assistant that answers greenhouse operators' questions about irrigation schedules, nutrient handling, and equipment inspections using the operations notes."),
 ]
 

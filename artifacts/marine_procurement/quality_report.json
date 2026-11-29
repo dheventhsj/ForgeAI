@@ -1,10 +1,45 @@
 {
   "run_id": "marine_procurement",
+  "agent_name": "Marine procurement staff Look up spare parts Calculate order line totals catalog unit prices Assistant",
   "status": "complete",
-  "created_at": "2026-11-28T14:43:54.014677+00:00",
+  "quality_status": "Passed with limitations",
+  "created_at": "2026-11-29T05:26:34.266562+00:00",
+  "requested_capabilities": [
+    "marine procurement staff",
+    "look up spare parts",
+    "calculate order line totals catalog unit prices",
+    "quantities",
+    "compare documented supplier terms",
+    "follow purchase approval rules"
+  ],
+  "supported_capabilities": [
+    "calculate order line totals catalog unit prices",
+    "compare documented supplier terms",
+    "follow purchase approval rules",
+    "look up spare parts",
+    "marine procurement staff"
+  ],
+  "unsupported_capabilities": [
+    "quantities"
+  ],
+  "document_statistics": {
+    "files": 3,
+    "source_records": 10,
+    "chunks": 12,
+    "file_bytes": 2680
+  },
+  "selected_tools": [
+    "csv_lookup",
+    "calculator"
+  ],
+  "tool_selection_rationale": {
+    "csv_lookup": "The brief requires structured item lookup and the supplied corpus includes CSV data.",
+    "calculator": "The brief requires arithmetic over documented numeric values."
+  },
+  "baseline_score": 1.0,
   "final_scorecard": {
-    "case_count": 30,
-    "passed": 30,
+    "case_count": 31,
+    "passed": 31,
     "failed": 0,
     "score": 1.0,
     "failure_categories": {},
@@ -13,8 +48,8 @@
   "scorecards": [
     {
       "iteration": 0,
-      "case_count": 30,
-      "passed": 30,
+      "case_count": 31,
+      "passed": 31,
       "failed": 0,
       "score": 1.0,
       "failure_categories": {},
@@ -23,7 +58,7 @@
   ],
   "optimization_iterations": 1,
   "evaluation_categories": {
-    "answerable": 12,
+    "answerable": 13,
     "unsupported": 6,
     "multi_document": 5,
     "ambiguous": 4,
@@ -32,14 +67,23 @@
   "categories_not_meaningfully_generated": [],
   "remaining_failures": [],
   "evidence": {
+    "input_brief": "input_brief.md",
     "requirements": "requirements.json",
     "groundability": "groundability.json",
     "definition": "agent_definition.json",
     "evaluation_set": "evaluation_set.json",
     "evaluation_results": "evaluation_results.json",
+    "evaluation_transcript": "evaluation_transcript.json",
     "iteration_log": "iteration_log.json",
     "scorecards": "scorecards.json",
+    "quality_report_markdown": "quality_report.md",
     "agent_bundle": "agent_bundle.zip"
+  },
+  "execution_duration_seconds": 0.104702,
+  "execution_statistics": {
+    "stage_count": 8,
+    "optimization_attempts": 1,
+    "resources": "Memory and CPU usage were not measured by this run."
   },
   "model_execution": {
     "provider": "deterministic-evidence-runtime",

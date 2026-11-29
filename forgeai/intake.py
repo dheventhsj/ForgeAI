@@ -32,6 +32,29 @@ def build_requirements(brief: str, docs: list[SourceDocument], unattended: bool 
     topics = _topics(brief)
     supported = sorted({t for t in topics if any(set(tokens(t)) & set(tokens(d.text)) for d in docs)})
     unsupported = [t for t in topics if t not in supported]
+    brief_lower = brief.casefold()
+    has_csv = any(d.source.lower().endswith(".csv") for d in docs)
+    tool_requirements = []
+    if has_csv and any(term in brief_lower for term in ("look up", "lookup", "catalog", "inventory", "stock", "supplier", "price", "part", "sku", "item")):
+        tool_requirements.append("csv_lookup")
+    if any(term in brief_lower for term in ("calculate", "calculation", "compute", "total", "arithmetic", "cost estimate", "line cost")):
+        tool_requirements.append("calculator")
+    if any(term in brief_lower for term in ("weather", "forecast", "temperature", "precipitation")):
+        tool_requirements.append("public_weather")
+    if re.search(r"\b(today|current date|as of now|date-sensitive)\b", brief, re.IGNORECASE):
+        tool_requirements.append("current_date")
+    tool_terms = {
+        "csv_lookup": ("catalog", "inventory", "stock", "supplier", "price", "part", "sku", "item"),
+        "calculator": ("calculate", "calculation", "compute", "total", "arithmetic", "cost"),
+        "public_weather": ("weather", "forecast", "temperature", "precipitation"),
+        "current_date": ("today", "date", "deadline"),
+    }
+    tool_supported = [
+        topic for topic in unsupported
+        if any(tool in tool_requirements and any(term in topic.casefold() for term in tool_terms[tool]) for tool in tool_terms)
+    ]
+    unsupported = [topic for topic in unsupported if topic not in tool_supported]
+    supported = sorted(set(supported + tool_supported))
     name = " ".join(w.capitalize() for w in topics[:3]) + " Assistant"
     audience_match = re.search(r"\bfor\s+([^.;,]+)", brief, re.IGNORECASE)
     questions = []
@@ -64,7 +87,7 @@ def build_requirements(brief: str, docs: list[SourceDocument], unattended: bool 
         knowledge_sources=sorted({d.source for d in docs}),
         supported_capabilities=supported,
         unsupported_capabilities=unsupported,
-        tool_requirements=[],
+        tool_requirements=tool_requirements,
         output_expectations=["Answer only when supporting evidence is retrieved", "Cite source and page, row, or section"],
         assumptions=assumptions,
         acceptance_criteria=["Every factual answer is supported by retrieved evidence", "Unsupported requests are clearly declined"],

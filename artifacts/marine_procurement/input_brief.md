@@ -1,0 +1,1 @@
+Build an assistant for marine procurement staff to look up spare parts, calculate order line totals using catalog unit prices and quantities, compare documented supplier terms, and follow purchase approval rules.

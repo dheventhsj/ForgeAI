@@ -102,9 +102,11 @@ def provider_from_environment() -> ModelProvider | None:
     )
 
 
-def provider_profile() -> dict[str, object]:
-    provider = provider_from_environment()
-    if provider is None:
+def provider_profile(provider_name: str | None = None) -> dict[str, object]:
+    name = (provider_name or os.getenv("FORGEAI_MODEL_PROVIDER", "deterministic")).strip().lower()
+    if name in {"", "deterministic", "none"}:
         return {"provider": "deterministic-evidence-runtime", "model": "none", "temperature": 0, "fallback": "abstain"}
-    return {"provider": provider.name, "model": provider.model, "temperature": 0, "context_length": getattr(provider, "context_length", 4096), "timeout_seconds": getattr(provider, "timeout", 45), "fallback": "abstain"}
+    if name != "ollama":
+        raise ValueError("Model provider must be deterministic or ollama")
+    return {"provider": "ollama", "model": os.getenv("FORGEAI_OLLAMA_MODEL", "qwen2.5:3b"), "temperature": 0, "context_length": min(max(int(os.getenv("FORGEAI_OLLAMA_CONTEXT", "4096")), 512), 32768), "timeout_seconds": min(max(float(os.getenv("FORGEAI_OLLAMA_TIMEOUT", "45")), 1.0), 120.0), "fallback": "abstain"}
 

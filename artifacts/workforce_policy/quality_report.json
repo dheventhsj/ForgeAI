@@ -1,7 +1,31 @@
 {
   "run_id": "workforce_policy",
+  "agent_name": "Shore staff questions Workforce leave Travel expenses Assistant",
   "status": "complete",
-  "created_at": "2026-11-28T14:43:53.846418+00:00",
+  "quality_status": "Passed with limitations",
+  "created_at": "2026-11-29T05:26:34.158157+00:00",
+  "requested_capabilities": [
+    "shore staff questions",
+    "workforce leave",
+    "travel expenses",
+    "site safety approved handbook"
+  ],
+  "supported_capabilities": [
+    "shore staff questions",
+    "site safety approved handbook",
+    "travel expenses",
+    "workforce leave"
+  ],
+  "unsupported_capabilities": [],
+  "document_statistics": {
+    "files": 3,
+    "source_records": 3,
+    "chunks": 6,
+    "file_bytes": 3428
+  },
+  "selected_tools": [],
+  "tool_selection_rationale": {},
+  "baseline_score": 1.0,
   "final_scorecard": {
     "case_count": 30,
     "passed": 30,
@@ -32,14 +56,23 @@
   "categories_not_meaningfully_generated": [],
   "remaining_failures": [],
   "evidence": {
+    "input_brief": "input_brief.md",
     "requirements": "requirements.json",
     "groundability": "groundability.json",
     "definition": "agent_definition.json",
     "evaluation_set": "evaluation_set.json",
     "evaluation_results": "evaluation_results.json",
+    "evaluation_transcript": "evaluation_transcript.json",
     "iteration_log": "iteration_log.json",
     "scorecards": "scorecards.json",
+    "quality_report_markdown": "quality_report.md",
     "agent_bundle": "agent_bundle.zip"
+  },
+  "execution_duration_seconds": 0.104479,
+  "execution_statistics": {
+    "stage_count": 8,
+    "optimization_attempts": 1,
+    "resources": "Memory and CPU usage were not measured by this run."
   },
   "model_execution": {
     "provider": "deterministic-evidence-runtime",

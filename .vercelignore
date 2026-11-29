@@ -1,4 +1,7 @@
 .git
+.vercel-cli
+.vercel-local
+.vercel-tmp
 .venv
 .pytest_cache
 .ruff_cache

@@ -24,6 +24,12 @@
 - Verification: 30 pytest tests passed; Ruff passed; `pip check` reported no broken requirements; module compilation passed. The API build/export/chat and browser upload paths are covered. DOCX ingestion uses bounded standard-library parsing.
 - Docker execution, GitHub Actions, local Ollama execution, public hosting, and deployment smoke testing remain unverified because the host lacks Docker/Ollama and a usable deployment authorization is unavailable.
 
+## Phase 19 — Vercel adaptation
+
+- Added a FastAPI Vercel entrypoint, deployment limits, static browser UI, stateless build/chat routes, temporary per-request workspaces, bounded Vercel upload/bundle sizes, and optional access-code protection for compute endpoints. Local Streamlit remains available.
+- Added Vercel-specific API tests, including a complete upload → build → bundle → chat round trip. Current verification: 33 pytest tests passed, Ruff passed, `pip check` passed, Python compilation passed, and the browser JavaScript passed Node syntax validation.
+- Published the adaptation to public GitHub main as commit `9510a27`. A temporary Vercel deployment could not complete in this Windows sandbox because Vercel CLI attempts to create a hard link, which Windows sandbox restrictions reject. The project is prepared for import and deployment from Vercel's dashboard; no live URL has been verified.
+
 ## Remaining limitations
 
 - Groundability and retrieval are lexical heuristics; the judge cannot prove semantic entailment.

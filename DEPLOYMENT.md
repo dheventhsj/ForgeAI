@@ -14,6 +14,8 @@ Builds are synchronous, with a maximum duration of 300 seconds. Evaluation uses 
 
 To deploy from a local checkout, install the Vercel CLI and run `vercel` for a preview or `vercel --prod` for production. To reproduce the Vercel runtime locally, use `vercel dev`.
 
+The current Codex Windows sandbox cannot complete CLI deployment because it blocks the hard-link operation used by the Vercel builder cache. The ready project can be deployed from the Vercel dashboard by importing `dheventhsj/ForgeAI` on branch `main`. No Vercel project URL has been created or verified yet.
+
 ## Local applications
 
 The original Streamlit interface remains available locally and supports 20 MiB files and 100 MiB total corpora. Install with `python -m pip install -r requirements.txt` and run `streamlit run frontend/app.py`. It writes per-session workspaces under the system temporary directory unless `FORGEAI_SESSION_ROOT` is configured.

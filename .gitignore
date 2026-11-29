@@ -8,4 +8,10 @@ __pycache__/
 run_artifacts/
 work/
 *.egg-info/
+.vercel/
+.vercel-cli/
+.vercel-local/
+.vercel-tmp/
 
+
+.vercel
